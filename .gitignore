@@ -20,6 +20,7 @@ recordings/
 *.bag
 maps/*.ply
 !maps/votey3_loop_15cm.ply
+!maps/votey3_loop_5cm.ply
 
 # Editors and OS
 .vscode/

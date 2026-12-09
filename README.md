@@ -219,7 +219,7 @@ echo "source ~/osr_ws/install/setup.bash" >> ~/.bashrc && source ~/.bashrc
 sudo usermod -aG dialout,i2c $USER   # log out and back in afterwards
 ```
 
-**Model weights and datasets.** None to download. Depth and tracking come from the ZED SDK's built-in models, which it installs and optimizes for the Jetson the first time the camera starts (this first start can take several minutes). There is no training dataset. A sample map is included in [`maps/`](maps/), and the full-resolution 5 cm map is attached to the [v1.0 release](https://github.com/SamMmason/MARK-3D-Mapping-Rover/releases/tag/v1.0).
+**Model weights and datasets.** None to download. Depth and tracking come from the ZED SDK's built-in models, which it installs and optimizes for the Jetson the first time the camera starts (this first start can take several minutes). There is no training dataset. Our final map is included in [`maps/`](maps/) at two resolutions: [`votey3_loop_5cm.ply`](maps/votey3_loop_5cm.ply) (2.2 M points, 33 MB) and a quick-look [`votey3_loop_15cm.ply`](maps/votey3_loop_15cm.ply) (139 k points, 2 MB). The original 44.4 M point map (636 MB) is over GitHub's 100 MB file limit and is available from the team on request.
 
 ---
 
@@ -262,7 +262,7 @@ ros2 service call /zed_mapper/close_loop std_srvs/srv/Trigger
 
 **Stopping safely.** Release **A** and MARK stops immediately. Press **Ctrl+C** in the mapper terminal first and wait for `Saved ...` (lean) or `Recording saved: ...` (full) before closing it, then **Ctrl+C** the launch. In an emergency, cut rover power with the kill switch.
 
-**Viewing the map.** Copy the `.ply` to a laptop and open it in [CloudCompare](https://www.cloudcompare.org/). Try it with the included sample, [`maps/votey3_loop_15cm.ply`](maps/votey3_loop_15cm.ply).
+**Viewing the map.** Copy the `.ply` to a laptop and open it in [CloudCompare](https://www.cloudcompare.org/). Try it with our final map, [`maps/votey3_loop_5cm.ply`](maps/votey3_loop_5cm.ply).
 
 ### Troubleshooting / known issues
 
@@ -401,7 +401,8 @@ MARK-3D-Mapping-Rover/
 ├── launch/
 │   └── lab4_osr.launch.py      # One command: ZED + joy + motors + servos + control
 ├── maps/
-│   └── votey3_loop_15cm.ply    # Sample final map, 15 cm voxels (full 5 cm map in the v1.0 release)
+│   ├── votey3_loop_5cm.ply     # Final Votey 3rd floor map, 5 cm voxels (2.2 M points)
+│   └── votey3_loop_15cm.ply    # Quick-look version, 15 cm voxels
 └── docs/
     ├── media/                  # GIFs, photos, figures, demo video
     └── flowcharts/             # Flowcharts of AI-assisted code
