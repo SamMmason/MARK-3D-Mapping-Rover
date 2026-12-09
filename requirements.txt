@@ -1,0 +1,10 @@
+# Python packages used by the MARK mapping and control nodes.
+# ROS 2 Python packages (rclpy, sensor_msgs, nav_msgs, geometry_msgs, std_msgs,
+# std_srvs, tf2_ros, launch, launch_ros) come from the ROS 2 Humble apt install,
+# not pip. See README > Installation.
+numpy>=1.21,<2
+scipy>=1.8
+pyserial>=3.5          # RoboClaw USB serial (osr_control)
+adafruit-circuitpython-pca9685>=3.4   # PCA9685 servo driver (osr_control)
+adafruit-circuitpython-motor>=3.4    # servo helper used by pca_9685_interface
+adafruit-blinka>=8.0                 # "board" module (I2C on the Jetson)
