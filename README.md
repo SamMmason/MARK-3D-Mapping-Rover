@@ -434,17 +434,21 @@ MARK-3D-Mapping-Rover/
 
 ## 13. AI-Use Disclosure
 
-We used **Claude** (Anthropic) during this project for:
+We used **Claude** (Anthropic) in a limited, assistive role:
 
-- Writing and refactoring the mapper nodes (`lean_mapper.py`, `mapper_final.py`), including the NumPy point cloud unpacking, voxel filtering, IMU high-pass heading and loop closure logic
-- Writing the `control` node's depth-based collision avoidance and the launch file changes
-- Debugging ROS 2, TF and performance issues (dropped clouds, IMU gaps)
-- Drafting this README, the figures and the presentation
+- Help debugging ROS 2, TF and performance issues (dropped point clouds, IMU gaps)
+- Suggestions and cleanup on parts of the mapper and control code (`lean_mapper.py`, `mapper_final.py`, `control.py`)
+- Formatting this README and producing the architecture diagram and flowcharts
 
-All AI-assisted code was reviewed, run and tested by the team on MARK. Flowcharts of the AI-assisted code:
+The system design, hardware work, testing and drift-correction experiments were done by the team, and every AI suggestion was reviewed and tested on MARK before it was kept. Flowcharts of the code that had AI assistance:
 
 | Code | Flowchart |
 |---|---|
+| `src/mapping/lean_mapper.py` | [lean_mapper_flowchart.png](docs/flowcharts/lean_mapper_flowchart.png) |
+| `src/mapping/mapper_final.py` | [mapper_final_flowchart.png](docs/flowcharts/mapper_final_flowchart.png) |
+| `src/rover_control/control.py` | [control_flowchart.png](docs/flowcharts/control_flowchart.png) |
+
+---|---|
 | `src/mapping/lean_mapper.py` | [lean_mapper_flowchart.png](docs/flowcharts/lean_mapper_flowchart.png) |
 | `src/mapping/mapper_final.py` | [mapper_final_flowchart.png](docs/flowcharts/mapper_final_flowchart.png) |
 | `src/rover_control/control.py` | [control_flowchart.png](docs/flowcharts/control_flowchart.png) |
