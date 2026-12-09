@@ -214,6 +214,8 @@ colcon build --symlink-install
 echo "source ~/osr_ws/install/setup.bash" >> ~/.bashrc && source ~/.bashrc
 ```
 
+> **Note:** For the mapping part, running `colcon build` from the [`zed_mapper/`](zed_mapper/) package root works fine. After sourcing `install/setup.bash`, start the mappers with `ros2 run zed_mapper lean_mapper` or `ros2 run zed_mapper mapper`.
+
 **6. Hardware permissions (RoboClaw USB and I2C)**
 
 ```bash
@@ -401,6 +403,7 @@ MARK-3D-Mapping-Rover/
 │       └── pca_9685_interface.py # PCA9685 PWM driver
 ├── launch/
 │   └── lab4_osr.launch.py      # One command: ZED + joy + motors + servos + control
+├── zed_mapper/                 # ROS 2 package: mapper + lean_mapper nodes, ORB-SLAM3 SVO tests, recorded maps (Git LFS)
 ├── maps/
 │   ├── votey3_loop_5cm.ply     # Final Votey 3rd floor map, 5 cm voxels (2.2 M points)
 │   └── votey3_loop_15cm.ply    # Quick-look version, 15 cm voxels
@@ -444,11 +447,6 @@ The system design, hardware work, testing and drift-correction experiments were 
 
 | Code | Flowchart |
 |---|---|
-| `src/mapping/lean_mapper.py` | [lean_mapper_flowchart.png](docs/flowcharts/lean_mapper_flowchart.png) |
-| `src/mapping/mapper_final.py` | [mapper_final_flowchart.png](docs/flowcharts/mapper_final_flowchart.png) |
-| `src/rover_control/control.py` | [control_flowchart.png](docs/flowcharts/control_flowchart.png) |
-
----|---|
 | `src/mapping/lean_mapper.py` | [lean_mapper_flowchart.png](docs/flowcharts/lean_mapper_flowchart.png) |
 | `src/mapping/mapper_final.py` | [mapper_final_flowchart.png](docs/flowcharts/mapper_final_flowchart.png) |
 | `src/rover_control/control.py` | [control_flowchart.png](docs/flowcharts/control_flowchart.png) |
