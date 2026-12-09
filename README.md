@@ -2,11 +2,12 @@
 
 **MARK is a NASA JPL Open Source Rover with an NVIDIA Jetson Orin Nano and a ZED 2i stereo camera. It drives the halls of UVM's Votey Hall and builds a colored 3D point cloud map of the floor, entirely on board.**
 
-<p align="center">
-  <img src="docs/media/hallway_drive.gif" alt="MARK driving down a Votey Hall hallway and turning a corner" height="420">
-  &nbsp;
-  <img src="docs/media/map_topdown_final.png" alt="Top-down view of the final Votey 3rd floor map" height="420">
-</p>
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/media/hallway_drive.gif" alt="MARK driving down a Votey Hall hallway and turning a corner" width="230"></td>
+    <td align="center"><img src="docs/media/map_topdown_final.png" alt="Top-down view of the final Votey 3rd floor map" width="560"></td>
+  </tr>
+</table>
 <p align="center"><em>Left: MARK driving a Votey Hall hallway (final rover, Dec 2026). Right: top-down view of the final IMU-corrected map of the Votey 3rd floor loop (44.4 M points).</em></p>
 
 Developed by Ellison Fortin, Owen Schulz, Tyler Meadows, and Sam Mason as the final project for
